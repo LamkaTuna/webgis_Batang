@@ -34,7 +34,7 @@
         <script>
         var map = L.map('map', {
             zoomControl:true, maxZoom:28, minZoom:1
-        })
+        }).fitBounds([[-7.20398795477,109.485034798],[-6.85877572622,110.241736751]]);
         var hash = new L.Hash(map);
         map.attributionControl.addAttribution('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>');
         var bounds_group = new L.featureGroup([]);
@@ -44,9 +44,6 @@
         });
         basemap0.addTo(map);
         function setBounds() {
-            if (bounds_group.getLayers().length) {
-                map.fitBounds(bounds_group.getBounds());
-            }
         }
         function pop_TanamPadiBatang2025_0(feature, layer) {
             var popupContent = '<table>\
@@ -71,15 +68,12 @@
                     <tr>\
                         <td colspan="2">' + (feature.properties['Panen 2025'] !== null ? Autolinker.link(String(feature.properties['Panen 2025'])) : '') + '</td>\
                     </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['panen 2025_Luas Panen Padi (ha)'] !== null ? Autolinker.link(String(feature.properties['panen 2025_Luas Panen Padi (ha)'])) : '') + '</td>\
-                    </tr>\
                 </table>';
             layer.bindPopup(popupContent, {maxHeight: 400});
         }
 
         function style_TanamPadiBatang2025_0_0(feature) {
-            if (feature.properties['Panen 2025'] >= 0.000000 && feature.properties['Panen 2025'] <= 1000.000000 ) {
+            if (feature.properties['Tanam 2025'] >= 0.000000 && feature.properties['Tanam 2025'] <= 874.000000 ) {
                 return {
                 pane: 'pane_TanamPadiBatang2025_0',
                 opacity: 1,
@@ -93,7 +87,7 @@
                 fillColor: 'rgba(247,252,245,1.0)',
             }
             }
-            if (feature.properties['Panen 2025'] >= 1000.000000 && feature.properties['Panen 2025'] <= 2000.000000 ) {
+            if (feature.properties['Tanam 2025'] >= 874.000000 && feature.properties['Tanam 2025'] <= 1870.000000 ) {
                 return {
                 pane: 'pane_TanamPadiBatang2025_0',
                 opacity: 1,
@@ -107,7 +101,7 @@
                 fillColor: 'rgba(202,234,195,1.0)',
             }
             }
-            if (feature.properties['Panen 2025'] >= 2000.000000 && feature.properties['Panen 2025'] <= 3000.000000 ) {
+            if (feature.properties['Tanam 2025'] >= 1870.000000 && feature.properties['Tanam 2025'] <= 2164.000000 ) {
                 return {
                 pane: 'pane_TanamPadiBatang2025_0',
                 opacity: 1,
@@ -121,7 +115,7 @@
                 fillColor: 'rgba(123,200,124,1.0)',
             }
             }
-            if (feature.properties['Panen 2025'] >= 3000.000000 && feature.properties['Panen 2025'] <= 4000.000000 ) {
+            if (feature.properties['Tanam 2025'] >= 2164.000000 && feature.properties['Tanam 2025'] <= 3538.000000 ) {
                 return {
                 pane: 'pane_TanamPadiBatang2025_0',
                 opacity: 1,
@@ -135,7 +129,7 @@
                 fillColor: 'rgba(42,146,74,1.0)',
             }
             }
-            if (feature.properties['Panen 2025'] >= 4000.000000 && feature.properties['Panen 2025'] <= 4159.000000 ) {
+            if (feature.properties['Tanam 2025'] >= 3538.000000 && feature.properties['Tanam 2025'] <= 4203.000000 ) {
                 return {
                 pane: 'pane_TanamPadiBatang2025_0',
                 opacity: 1,
