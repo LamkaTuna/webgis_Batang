@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIG Pertanian Kabupaten Batang 2025</title>
+<meta name="description" content="Pemetaan spasial luas tanam, luas puso, dan luas panen padi di Kabupaten Batang tahun 2025 menggunakan QGIS.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar wrap">
+    <a class="brand" href="#beranda" aria-label="SIG Pertanian Kabupaten Batang 2025">
+      <span class="logo">🌾</span>
+      <span class="brand-text"><b>SIG PERTANIAN</b><small>KABUPATEN BATANG 2025</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav">
+      <a href="#beranda">Beranda</a>
+      <a href="#latar">Latar Belakang</a>
+      <a href="#metode">Metode</a>
+      <a href="#peta">Peta</a>
+      <a href="#tabel">Tabel &amp; Grafik</a>
+      <a href="#temuan">Temuan</a>
+      <a href="#kesimpulan">Kesimpulan</a>
+      <a href="#referensi">Referensi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <h1>Pemetaan Spasial Luas Tanam, Luas Puso, dan Luas Panen Padi di Kabupaten Batang Tahun 2025 Menggunakan QGIS</h1>
+    <p class="lead">Ringkasan tiga indikator pertanian padi di 15 kecamatan, lengkap dengan peta interaktif, grafik, dan tabel data. Seluruh luas dalam hektare (ha).</p>
+    <div class="hero-actions">
+      <a class="btn" href="#peta">Lihat peta</a>
+      <a class="btn ghost" href="#tabel">Lihat tabel dan grafik</a>
+    </div>
+
+    <div class="cards">
+      <article class="card c-tanam"><span class="icon">🌱</span><h2>Total Luas Tanam</h2><p class="big" id="total-tanam">-</p><p class="note" id="note-tanam"></p></article>
+      <article class="card c-puso"><span class="icon">🥀</span><h2>Total Luas Puso</h2><p class="big" id="total-puso">-</p><p class="note" id="note-puso"></p></article>
+      <article class="card c-panen"><span class="icon">🌾</span><h2>Total Luas Panen</h2><p class="big" id="total-panen">-</p><p class="note" id="note-panen"></p></article>
+      <article class="card c-kec"><span class="icon">📍</span><h2>Kecamatan Dianalisis</h2><p class="big" id="total-kec">15</p><p class="note">Seluruh kecamatan di Kabupaten Batang</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="latar" class="block">
+  <div class="wrap narrow">
+    <h2 class="title">Latar Belakang</h2>
+    <p>Padi merupakan komoditas pangan utama yang menjadi sumber makanan pokok masyarakat Indonesia, termasuk di Kabupaten Batang. Karena itu, informasi tentang berapa luas lahan yang ditanami, gagal panen, dan berhasil dipanen penting untuk memantau kondisi pertanian padi di setiap wilayah.</p>
+    <p>Data statistik berbentuk tabel sulit memperlihatkan pola antarwilayah. Sistem Informasi Geografis (SIG) membantu menampilkan data itu di atas peta, sehingga kecamatan dengan luas tanam, puso, dan panen yang tinggi atau rendah dapat dikenali sekilas.</p>
+    <p>Website ini dibuat untuk menyajikan persebaran tiga indikator padi di 15 kecamatan Kabupaten Batang tahun 2025, yaitu luas tanam, luas puso, dan luas panen.</p>
+    <div class="trio">
+      <div><h3>Luas tanam</h3><p>Luas lahan yang ditanami padi.</p></div>
+      <div><h3>Luas puso</h3><p>Luas tanaman padi yang gagal panen, misalnya akibat banjir, kekeringan, atau serangan hama dan penyakit.</p></div>
+      <div><h3>Luas panen</h3><p>Luas tanaman padi yang berhasil dipanen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="metode" class="block alt">
+  <div class="wrap narrow">
+    <h2 class="title">Metode</h2>
+    <ol class="steps">
+      <li><b>Pengumpulan data.</b> Data luas tanam, puso, dan panen padi per kecamatan tahun 2025 diambil dari Badan Pusat Statistik Kabupaten Batang. Satuannya hektare (ha).</li>
+      <li><b>Penyiapan data spasial.</b> Batas administrasi kecamatan Kabupaten Batang dimuat ke QGIS sebagai layer poligon.</li>
+      <li><b>Penggabungan data.</b> Data statistik dihubungkan ke layer kecamatan berdasarkan nama kecamatan.</li>
+      <li><b>Visualisasi peta.</b> Layer diberi pewarnaan choropleth berdasarkan kelas nilai tiap indikator, lalu dilengkapi label, popup, dan legenda.</li>
+      <li><b>Ekspor web.</b> Peta diekspor dengan plugin qgis2web (Leaflet) dan ditampilkan di halaman ini.</li>
+      <li><b>Dashboard.</b> Grafik dan tabel dibuat dengan HTML, CSS, JavaScript, dan Chart.js dari data statistik yang sama.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="peta" class="block">
+  <div class="wrap">
+    <h2 class="title">Peta</h2>
+    <div class="map-card">
+      <div class="map-head">
+        <div>
+          <h3>🗺️ Peta Web GIS Interaktif</h3>
+          <p>Arahkan kursor atau klik wilayah kecamatan untuk melihat popup data langsung dari peta.</p>
+        </div>
+        <div class="badges">
+          <span class="badge">Hasil ekspor qgis2web</span>
+          <span class="badge ok">Popup aktif</span>
+        </div>
+      </div>
+      <div class="map-tools">
+        <div class="seg" id="mapTabs" role="tablist" aria-label="Pilih peta">
+          <button class="on" data-map="tanam">Luas tanam</button>
+          <button data-map="puso">Luas puso</button>
+          <button data-map="panen">Luas panen</button>
+        </div>
+        <div class="map-actions">
+          <a class="btn sm" id="mapOpen" href="map/map_tanam/index.html" target="_blank" rel="noopener">Buka di tab baru</a>
+          <button class="btn sm ghost" id="fsBtn">Layar penuh</button>
+        </div>
+      </div>
+      <div class="map-frame" id="mapFrame">
+        <iframe id="mapIframe" src="map/map_tanam/index.html" title="Peta luas tanam padi Kabupaten Batang" allowfullscreen></iframe>
+      </div>
+      <p class="map-foot">Peta dibuat dengan QGIS dan diekspor melalui qgis2web. Batas wilayah mengikuti file batas administrasi yang digunakan pada proyek.</p>
+    </div>
+    <details class="how">
+      <summary>Cara memasang hasil ekspor qgis2web</summary>
+      <ol>
+        <li>Di QGIS, buka <b>Web → qgis2web → Create web map</b>, pilih Leaflet, lalu klik <b>Export</b>. Lakukan tiga kali, satu untuk tiap indikator.</li>
+        <li>Beri nama folder hasil ekspor <code>map_tanam</code>, <code>map_puso</code>, dan <code>map_panen</code>, lalu letakkan ketiganya di dalam folder <code>map/</code>.</li>
+        <li>Pastikan <code>index.html</code> hasil ekspor berada langsung di dalam tiap folder, lalu muat ulang halaman ini.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="tabel" class="block alt">
+  <div class="wrap">
+    <h2 class="title">Tabel &amp; Grafik</h2>
+    <h3 class="subtitle">Grafik perbandingan 15 kecamatan</h3>
+    <p class="sub">Pilih indikator untuk melihat satu per satu. Luas puso nilainya kecil, jadi lebih mudah dibaca bila ditampilkan sendiri.</p>
+    <div class="seg" id="chartTabs" role="tablist">
+      <button class="on" data-mode="semua">Semua indikator</button>
+      <button data-mode="tanam">Luas tanam</button>
+      <button data-mode="puso">Luas puso</button>
+      <button data-mode="panen">Luas panen</button>
+    </div>
+    <div class="chart-box"><canvas id="chart" role="img" aria-label="Grafik batang perbandingan luas padi per kecamatan"></canvas></div>
+    <p class="warn" id="chartWarn" hidden>Grafik tidak dapat dimuat. Sambungkan internet sekali, atau simpan Chart.js ke <code>js/chart.umd.min.js</code> (lihat README).</p>
+
+    <h3 class="subtitle gap">Data kecamatan</h3>
+    <p class="sub">Sumber: Badan Pusat Statistik Kabupaten Batang. Klik judul kolom atau gunakan pilihan urutan.</p>
+    <div class="tools">
+      <label class="field">Cari kecamatan
+        <input type="search" id="search" placeholder="Contoh: Gringsing" autocomplete="off">
+      </label>
+      <label class="field">Urutkan
+        <select id="sort">
+          <option value="nama-asc">Nama kecamatan (A–Z)</option>
+          <option value="nama-desc">Nama kecamatan (Z–A)</option>
+          <option value="tanam-desc">Luas tanam terbesar</option>
+          <option value="tanam-asc">Luas tanam terkecil</option>
+          <option value="puso-desc">Luas puso terbesar</option>
+          <option value="puso-asc">Luas puso terkecil</option>
+          <option value="panen-desc">Luas panen terbesar</option>
+          <option value="panen-asc">Luas panen terkecil</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="nama" class="l">Kecamatan</th>
+            <th data-key="tanam">Luas Tanam (ha)</th>
+            <th data-key="puso">Luas Puso (ha)</th>
+            <th data-key="panen">Luas Panen (ha)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot>
+          <tr><th class="l">Total Kabupaten Batang</th><th id="f-tanam"></th><th id="f-puso"></th><th id="f-panen"></th></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>Tidak ada kecamatan yang cocok. Coba kata kunci lain.</p>
+  </div>
+</section>
+
+<section id="temuan" class="block">
+  <div class="wrap narrow">
+    <h2 class="title">Temuan</h2>
+    <p class="sub">Ringkasan berikut dihitung langsung dari data statistik pada tabel.</p>
+    <ul class="finds" id="temuanList"></ul>
+  </div>
+</section>
+
+<section id="kesimpulan" class="block alt">
+  <div class="wrap narrow">
+    <h2 class="title">Kesimpulan</h2>
+    <ul class="finds" id="kesimpulanList"></ul>
+  </div>
+</section>
+
+<section id="referensi" class="block">
+  <div class="wrap narrow">
+    <h2 class="title">Referensi</h2>
+    <ul class="refs">
+      <li>Badan Pusat Statistik Kabupaten Batang. Data luas tanam, luas puso, dan luas panen padi per kecamatan tahun 2025.</li>
+      <li>Data spasial: file batas administrasi kecamatan Kabupaten Batang yang digunakan pada proyek QGIS (lengkapi nama penyedia data, misalnya BIG, di sini).</li>
+      <li>QGIS Development Team. QGIS Geographic Information System, https://qgis.org</li>
+      <li>qgis2web, plugin QGIS untuk ekspor peta web berbasis Leaflet.</li>
+      <li>Leaflet, pustaka JavaScript untuk peta interaktif, https://leafletjs.com</li>
+      <li>Chart.js, pustaka grafik JavaScript, https://www.chartjs.org</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><p>SIG Pertanian Kabupaten Batang 2025. Proyek Sistem Informasi Geografis.</p></footer>
+<a href="#beranda" class="to-top" aria-label="Kembali ke atas">↑</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
